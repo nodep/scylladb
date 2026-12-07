@@ -1951,7 +1951,7 @@ db::config::config(std::shared_ptr<db::extensions> exts)
         "Enforce RF-rack-valid keyspaces. Additionally, if there are existing RF-rack-invalid "
         "keyspaces, attempting to start a node with this option ON will fail. "
         "DEPRECATED. Use enforce_rack_list instead.")
-    , enforce_rack_list(this, "enforce_rack_list", liveness::MustRestart, value_status::Used, false,
+    , enforce_rack_list(this, "enforce_rack_list", liveness::MustRestart, value_status::Used, true,
             "Enforce rack list for tablet keyspaces. "
             "When the option is on, CREATE STATEMENT expands numeric rfs to rack lists "
             "and ALTER STATEMENT is allowed only when rack lists are used in all DCs."
@@ -1974,10 +1974,10 @@ db::config::config(std::shared_ptr<db::extensions> exts)
         "drops its tablets from the repair request without reporting them as failed. Cancelling a transition which was "
         "adding a replica leaves that tablet below its replication factor until balancing is enabled again. Callers of the "
         "API can pass their own grace period, which overrides this. 0, the default, cancels nothing.")
-    , tablet_load_balancer_algorithm(this, "tablet_load_balancer_algorithm", liveness::LiveUpdate, value_status::Used, "size-based",
+    , tablet_load_balancer_algorithm(this, "tablet_load_balancer_algorithm", liveness::LiveUpdate, value_status::Used, "pressure",
         "Tablet load balancing algorithm for the inter-node and intra-node balancing phases. Can be set to the following values:\n"
-        "\tsize-based: the existing balancer, which balances the disk usage of nodes and shards (default).\n"
-        "\tpressure: candidates graded by the change they cause in three imbalance measures: disk safety, tablet counts and node utilization. "
+        "\tsize-based: the existing balancer, which balances the disk usage of nodes and shards.\n"
+        "\tpressure: candidates graded by the change they cause in three imbalance measures: disk safety, tablet counts and node utilization (default). "
         "Used only with enforce_rack_list; without it, size-based is used.", {"size-based", "pressure"})
     , tablet_load_balancer_safety_threshold(this, "tablet_load_balancer_safety_threshold", liveness::LiveUpdate, value_status::Used, 0.90,
         "pressure balancer: safety threshold. A node above it is relieved, and a migration may bring a node above it, or further above it, only if it relieves a fuller node. Values above 0.99 count as 0.99. Values outside (0, 1] are ignored.")
